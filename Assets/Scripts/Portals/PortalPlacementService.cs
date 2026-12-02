@@ -18,7 +18,8 @@ public enum PortalPlacementFailure
     SurfaceTooSmall,
     PortalAreaBlocked,
     ExitAreaBlocked,
-    InputBlocked
+    InputBlocked,
+    RestrictedArea
 }
 
 public readonly struct PortalPlacementCheck
@@ -56,6 +57,7 @@ public sealed class PortalPlacementService : MonoBehaviour
     [Header("Validation")]
     [SerializeField] private Material portalableWallMaterial;
     [SerializeField] private LayerMask blockingLayers = ~0;
+    [SerializeField] private LayerMask restrictedLayers;
     [SerializeField] private float exitRadius = 0.5f;
     [SerializeField] private float exitHeight = 2f;
     [SerializeField] private float exitMargin = 0.05f;
@@ -179,6 +181,11 @@ public sealed class PortalPlacementService : MonoBehaviour
             return PortalPlacementCheck.Invalid(pose, PortalPlacementFailure.SurfaceTooSmall);
         }
 
+        if (!IsPlacementRayClear(pose))
+        {
+            return PortalPlacementCheck.Invalid(pose, PortalPlacementFailure.RestrictedArea);
+        }
+
         if (HasBlockingPortalOverlap(portal, footprint, surface, pose))
         {
             return PortalPlacementCheck.Invalid(pose, PortalPlacementFailure.PortalAreaBlocked);
@@ -287,6 +294,21 @@ public sealed class PortalPlacementService : MonoBehaviour
 
         occupiedSurfaces[surface] = portal;
         portalSurfaces[portal] = surface;
+    }
+
+    private bool IsPlacementRayClear(Pose pose)
+    {
+        Camera cam = Camera.main;
+        if (restrictedLayers.value == 0 || cam == null)
+        {
+            return true;
+        }
+
+        return !Physics.Linecast(
+            cam.transform.position,
+            pose.position,
+            restrictedLayers,
+            QueryTriggerInteraction.Collide);
     }
 
     private bool HasBlockingPortalOverlap(
