@@ -1,3 +1,4 @@
+using System;
 using Managers;
 using Player;
 using UnityEngine;
@@ -10,12 +11,14 @@ public sealed class PortalPlacementInput : MonoBehaviour
     [SerializeField] private PortalPlacementService placementService;
     [SerializeField] private float maxDistance = 20f;
     [SerializeField, Min(0f)] private float aimDistance;
+    [SerializeField] private bool allowRemoval;
     [SerializeField] private LayerMask raycastMask = ~0;
     [SerializeField] private AudioClip placementSuccessClip;
     [SerializeField] private AudioClip placementFailureClip;
 
     private PlayerPickup playerPickup;
 
+    private float AimRayLength => Mathf.Max(aimDistance, maxDistance);
     public PortalPlacementService PlacementService => placementService;
     public PortalSlot ActiveSlot { get; private set; } = PortalSlot.Blue;
     public bool CanPlacePortals => isActiveAndEnabled &&
@@ -28,7 +31,18 @@ public sealed class PortalPlacementInput : MonoBehaviour
 
     private void LateUpdate()
     {
-        if (!CanPlacePortals || Mouse.current == null)
+        if (!CanPlacePortals)
+        {
+            return;
+        }
+
+        if (allowRemoval && Keyboard.current != null && Keyboard.current.xKey.wasPressedThisFrame)
+        {
+            TryRemoveAimedPortal();
+            return;
+        }
+
+        if (Mouse.current == null)
         {
             return;
         }
@@ -81,6 +95,34 @@ public sealed class PortalPlacementInput : MonoBehaviour
         return placementService.TryPlace(slot, hit, IsOutOfRange(hit));
     }
 
+    public bool TryRemoveAimedPortal()
+    {
+        if (!allowRemoval || !CanPlacePortals || playerCamera == null || placementService == null)
+        {
+            return false;
+        }
+
+        RaycastHit[] hits = Physics.RaycastAll(
+            GetAimRay(), AimRayLength, raycastMask, QueryTriggerInteraction.Collide);
+        Array.Sort(hits, static (first, second) => first.distance.CompareTo(second.distance));
+
+        foreach (RaycastHit hit in hits)
+        {
+            PortalEndpoint portal = hit.collider.GetComponentInParent<PortalEndpoint>();
+            if (portal != null)
+            {
+                return !IsOutOfRange(hit) && placementService.TryRemove(portal);
+            }
+
+            if (!hit.collider.isTrigger)
+            {
+                return false;
+            }
+        }
+
+        return false;
+    }
+
     public bool IsOutOfRange(RaycastHit hit)
     {
         return aimDistance > maxDistance &&
@@ -95,13 +137,17 @@ public sealed class PortalPlacementInput : MonoBehaviour
             return false;
         }
 
-        Ray ray = playerCamera.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
         return Physics.Raycast(
-            ray,
+            GetAimRay(),
             out hit,
-            Mathf.Max(aimDistance, maxDistance),
+            AimRayLength,
             raycastMask,
             QueryTriggerInteraction.Ignore);
+    }
+
+    private Ray GetAimRay()
+    {
+        return playerCamera.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
     }
 
     private void Reset()

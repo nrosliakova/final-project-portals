@@ -86,6 +86,7 @@ public sealed class PortalPlacementService : MonoBehaviour
     public int MaxPlacements => maxPlacements;
     public int RemainingPlacements { get; private set; }
     public event Action PlacementsChanged;
+    public event Action PortalRemoved;
 
     private void Awake()
     {
@@ -284,6 +285,27 @@ public sealed class PortalPlacementService : MonoBehaviour
         RegisterInitialSurface(blue, initialBlueSurface);
         RegisterInitialSurface(orange, initialOrangeSurface);
         Physics.SyncTransforms();
+    }
+
+    public bool TryRemove(PortalEndpoint portal)
+    {
+        Initialize();
+        if (controlledPair == null || portal == null || !portal.isActiveAndEnabled ||
+            (portal != controlledPair.BluePortal && portal != controlledPair.OrangePortal))
+        {
+            return false;
+        }
+
+        if (portalSurfaces.TryGetValue(portal, out PortalPlacementSurface surface) && surface != null)
+        {
+            occupiedSurfaces.Remove(surface);
+        }
+
+        portalSurfaces.Remove(portal);
+        portal.gameObject.SetActive(false);
+        Physics.SyncTransforms();
+        PortalRemoved?.Invoke();
+        return true;
     }
 
     public PortalEndpoint GetPortal(PortalSlot slot)
