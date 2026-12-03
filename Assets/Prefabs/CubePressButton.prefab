@@ -301,6 +301,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door_Button.PressureButton
   target: {fileID: 0}
+  indicator: {fileID: 0}
+  activeColor: {r: 1, g: 0.54509807, b: 0, a: 1}
+  inactiveColor: {r: 0, g: 0.13333334, b: 1, a: 1}
   body: {fileID: 7685259669434117384}
   minWeight: 1
   boxOffset: {x: 0.2, y: 0.1, z: 0}

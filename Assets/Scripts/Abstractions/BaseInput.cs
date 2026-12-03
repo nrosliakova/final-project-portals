@@ -2,29 +2,34 @@
 
 namespace Door_Button
 {
-    public class DoorInput : MonoBehaviour, IActivatable
+    public abstract class BaseInput : MonoBehaviour, IInput
     {
-        [SerializeField] private SlidingDoor door;
+        [SerializeField] private MonoBehaviour target;
         [SerializeField] private Renderer indicator;
         [SerializeField] private Color activeColor = Color.green;
         [SerializeField] private Color inactiveColor = Color.red;
 
         public bool IsActive { get; private set; }
 
+        private IActivatable activatable;
         private MaterialPropertyBlock propertyBlock;
 
-        private void Awake() => UpdateIndicator();
-
-        public void SetActive(bool active)
+        protected virtual void Awake()
+        {
+            activatable = target as IActivatable;
+            UpdateIndicator();
+        }
+        
+        protected virtual void SetActive(bool active)
         {
             if (IsActive == active) return;
 
             IsActive = active;
             UpdateIndicator();
-            door?.RefreshInputs();
+            activatable?.OnInputChanged(this, IsActive);
         }
 
-        private void UpdateIndicator()
+        protected virtual void UpdateIndicator()
         {
             Color color = IsActive ? activeColor : inactiveColor;
 

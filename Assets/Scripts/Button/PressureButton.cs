@@ -3,9 +3,8 @@ using UnityEngine;
 
 namespace Door_Button
 {
-    public class PressureButton : MonoBehaviour
+    public class PressureButton : BaseInput
     {
-        [SerializeField] private MonoBehaviour target;
         [SerializeField] private Rigidbody body;
 
         [Header("Weight detection")]
@@ -19,17 +18,13 @@ namespace Door_Button
         [SerializeField] private float pressDepth = 0.1f;
         [SerializeField] private float speed = 1f;
 
-        private IActivatable activatable;
         private Vector3 initialPosition;
-        private bool isPressed;
-
         private readonly HashSet<Rigidbody> detectedBodies = new();
 
         private void Awake()
         {
-            activatable = target as IActivatable;
+            base.Awake();
             initialPosition = body.position;
-            activatable?.SetActive(false);
         }
 
         private void FixedUpdate()
@@ -57,9 +52,7 @@ namespace Door_Button
 
                 if (rb == null || rb == body || !detectedBodies.Add(rb))
                     continue;
-
-                // Only objects whose shape matches the button's shape press it.
-                // A button with Shape.None accepts any object.
+                
                 if (shape != Shape.None)
                 {
                     CubeObject cube = rb.GetComponentInParent<CubeObject>();
@@ -74,13 +67,11 @@ namespace Door_Button
 
             bool pressedNow = weight >= minWeight;
 
-            if (pressedNow != isPressed)
-                activatable?.SetActive(pressedNow);
-
-            isPressed = pressedNow;
+            if (pressedNow != IsActive)
+                SetActive(pressedNow);
 
             Vector3 destination = initialPosition +
-                Vector3.down * (isPressed ? pressDepth : 0f);
+                Vector3.down * (IsActive ? pressDepth : 0f);
 
             body.MovePosition(Vector3.MoveTowards(
                 body.position, destination,
