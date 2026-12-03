@@ -2,6 +2,6 @@
 {
     public interface IActivatable
     {
-        void SetActive(bool active);
+        void OnInputChanged(IInput input, bool active);
     }
 }

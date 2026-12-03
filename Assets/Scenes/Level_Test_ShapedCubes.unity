@@ -2872,54 +2872,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0.26999664, y: 0}
   m_SizeDelta: {x: -9.46, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!1 &691925021
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 691925022}
-  - component: {fileID: 691925023}
-  m_Layer: 0
-  m_Name: DoorInput2
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &691925022
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 691925021}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 699388294}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &691925023
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 691925021}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3a68e9ab887348cd80b91f9c86c4702e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Door_Button.DoorInput
-  door: {fileID: 699388295}
-  indicator: {fileID: 1194377814}
-  activeColor: {r: 0.6784314, g: 0.42352945, b: 0.12941177, a: 1}
-  inactiveColor: {r: 0.15686275, g: 0.20784315, b: 0.69411767, a: 1}
 --- !u!1 &696905671
 GameObject:
   m_ObjectHideFlags: 0
@@ -3454,7 +3406,19 @@ PrefabInstance:
     - target: {fileID: 2996931050702857716, guid: a99e24c0e7c0f5c458e9b737e7b33787, type: 3}
       propertyPath: 'inputs.Array.data[1]'
       value: 
-      objectReference: {fileID: 691925023}
+      objectReference: {fileID: 0}
+    - target: {fileID: 2996931050702857716, guid: a99e24c0e7c0f5c458e9b737e7b33787, type: 3}
+      propertyPath: inputObjects.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2996931050702857716, guid: a99e24c0e7c0f5c458e9b737e7b33787, type: 3}
+      propertyPath: 'inputObjects.Array.data[0]'
+      value: 
+      objectReference: {fileID: 3231566478498347439}
+    - target: {fileID: 2996931050702857716, guid: a99e24c0e7c0f5c458e9b737e7b33787, type: 3}
+      propertyPath: 'inputObjects.Array.data[1]'
+      value: 
+      objectReference: {fileID: 5890835188746792378}
     - target: {fileID: 3110945965519813353, guid: a99e24c0e7c0f5c458e9b737e7b33787, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -3496,11 +3460,9 @@ PrefabInstance:
       value: 6132
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 3266730946502863044, guid: a99e24c0e7c0f5c458e9b737e7b33787, type: 3}
     m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: 94114427869127566, guid: a99e24c0e7c0f5c458e9b737e7b33787, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 691925022}
     - targetCorrespondingSourceObject: {fileID: 94114427869127566, guid: a99e24c0e7c0f5c458e9b737e7b33787, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1194377811}
@@ -3525,17 +3487,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9e464c408a914d0586cab5033b8b9aef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door_Button.SlidingDoor
---- !u!114 &699388296 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 6218410035678309118, guid: a99e24c0e7c0f5c458e9b737e7b33787, type: 3}
-  m_PrefabInstance: {fileID: 699388293}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3a68e9ab887348cd80b91f9c86c4702e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Door_Button.DoorInput
 --- !u!1 &715841397
 GameObject:
   m_ObjectHideFlags: 0
@@ -5069,6 +5020,9 @@ MonoBehaviour:
   blockingLayers:
     serializedVersion: 2
     m_Bits: 55
+  restrictedLayers:
+    serializedVersion: 2
+    m_Bits: 0
   exitRadius: 0.5
   exitHeight: 2
   exitMargin: 0.05
@@ -12584,7 +12538,11 @@ PrefabInstance:
     - target: {fileID: 6172560681079672308, guid: 9180ec51c4e1e724e8ddf4afdce30728, type: 3}
       propertyPath: target
       value: 
-      objectReference: {fileID: 699388296}
+      objectReference: {fileID: 699388295}
+    - target: {fileID: 6172560681079672308, guid: 9180ec51c4e1e724e8ddf4afdce30728, type: 3}
+      propertyPath: indicator
+      value: 
+      objectReference: {fileID: 167060820}
     - target: {fileID: 6172560681079672308, guid: 9180ec51c4e1e724e8ddf4afdce30728, type: 3}
       propertyPath: boxOffset.y
       value: 0.11
@@ -12598,6 +12556,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9180ec51c4e1e724e8ddf4afdce30728, type: 3}
+--- !u!114 &3231566478498347439 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6172560681079672308, guid: 9180ec51c4e1e724e8ddf4afdce30728, type: 3}
+  m_PrefabInstance: {fileID: 3231566478498347438}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c95e062513d4435b7dff6afdf9737ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Door_Button.PressureButton
 --- !u!4 &3346352017717422715 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 309248035238497053, guid: 9180ec51c4e1e724e8ddf4afdce30728, type: 3}
@@ -16986,7 +16955,11 @@ PrefabInstance:
     - target: {fileID: 1076081898364387101, guid: d54879e0de08f0349af94410cdedeb0c, type: 3}
       propertyPath: target
       value: 
-      objectReference: {fileID: 691925023}
+      objectReference: {fileID: 699388295}
+    - target: {fileID: 1076081898364387101, guid: d54879e0de08f0349af94410cdedeb0c, type: 3}
+      propertyPath: indicator
+      value: 
+      objectReference: {fileID: 1194377814}
     - target: {fileID: 2854110563110683741, guid: d54879e0de08f0349af94410cdedeb0c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -17001,13 +16974,24 @@ PrefabInstance:
       objectReference: {fileID: 698422525}
     - target: {fileID: 7585180812751831245, guid: d54879e0de08f0349af94410cdedeb0c, type: 3}
       propertyPath: m_VersionIndex
-      value: 12037
+      value: 12043
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d54879e0de08f0349af94410cdedeb0c, type: 3}
+--- !u!114 &5890835188746792378 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1076081898364387101, guid: d54879e0de08f0349af94410cdedeb0c, type: 3}
+  m_PrefabInstance: {fileID: 5890835188746792377}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c95e062513d4435b7dff6afdf9737ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Door_Button.PressureButton
 --- !u!4 &6660103283911170485 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6759169768089681583, guid: fde827c6654bf444dad88785671d37d8, type: 3}
