@@ -1,9 +1,17 @@
 using UnityEngine;
 
+public enum PortalDirection
+{
+    BothWays,
+    BlueToOrange,
+    OrangeToBlue
+}
+
 public class PortalPair : MonoBehaviour
 {
     [SerializeField] private PortalEndpoint bluePortal;
     [SerializeField] private PortalEndpoint orangePortal;
+    [SerializeField] private PortalDirection direction;
 
     public PortalEndpoint BluePortal => bluePortal;
     public PortalEndpoint OrangePortal => orangePortal;
@@ -41,12 +49,16 @@ public class PortalPair : MonoBehaviour
 
     internal PortalEndpoint GetDestination(PortalEndpoint source)
     {
-        if (!isActiveAndEnabled)
+        bool fromBlue = source != null && source == bluePortal;
+        bool fromOrange = source != null && source == orangePortal;
+        if (!isActiveAndEnabled || (!fromBlue && !fromOrange) ||
+            (fromBlue && direction == PortalDirection.OrangeToBlue) ||
+            (fromOrange && direction == PortalDirection.BlueToOrange))
         {
             return null;
         }
 
-        PortalEndpoint destination = source == bluePortal ? orangePortal : bluePortal;
+        PortalEndpoint destination = fromBlue ? orangePortal : bluePortal;
         return destination != null && destination != source && destination.Pair == this &&
             destination.isActiveAndEnabled ? destination : null;
     }

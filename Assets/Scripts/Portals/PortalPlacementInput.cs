@@ -9,6 +9,7 @@ public sealed class PortalPlacementInput : MonoBehaviour
     [SerializeField] private Camera playerCamera;
     [SerializeField] private PortalPlacementService placementService;
     [SerializeField] private float maxDistance = 20f;
+    [SerializeField, Min(0f)] private float aimDistance;
     [SerializeField] private LayerMask raycastMask = ~0;
     [SerializeField] private AudioClip placementSuccessClip;
     [SerializeField] private AudioClip placementFailureClip;
@@ -77,7 +78,13 @@ public sealed class PortalPlacementInput : MonoBehaviour
             return PortalPlacementCheck.Invalid(default, PortalPlacementFailure.MissingSurface);
         }
 
-        return placementService.TryPlace(slot, hit);
+        return placementService.TryPlace(slot, hit, IsOutOfRange(hit));
+    }
+
+    public bool IsOutOfRange(RaycastHit hit)
+    {
+        return aimDistance > maxDistance &&
+            (hit.point - playerCamera.transform.position).sqrMagnitude > maxDistance * maxDistance;
     }
 
     public bool TryGetAimHit(out RaycastHit hit)
@@ -92,7 +99,7 @@ public sealed class PortalPlacementInput : MonoBehaviour
         return Physics.Raycast(
             ray,
             out hit,
-            maxDistance,
+            Mathf.Max(aimDistance, maxDistance),
             raycastMask,
             QueryTriggerInteraction.Ignore);
     }

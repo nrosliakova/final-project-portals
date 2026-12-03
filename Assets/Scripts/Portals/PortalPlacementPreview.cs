@@ -1,4 +1,5 @@
 using UnityEngine;
+using TMPro;
 
 [DisallowMultipleComponent]
 public sealed class PortalPlacementPreview : MonoBehaviour
@@ -9,18 +10,35 @@ public sealed class PortalPlacementPreview : MonoBehaviour
     [SerializeField] private Material validMaterial;
     [SerializeField] private Material invalidMaterial;
     [SerializeField] private float invalidSurfaceOffset = 0.02f;
+    [SerializeField] private TMP_Text statusText;
+    [SerializeField] private bool hideOnUnplaceableSurface;
 
     private void LateUpdate()
     {
         if (placementInput == null || !placementInput.CanPlacePortals ||
             placementInput.PlacementService == null || !placementInput.TryGetAimHit(out RaycastHit hit))
         {
+            SetStatus(string.Empty);
             SetVisible(false);
             return;
         }
 
         PortalPlacementCheck check = placementInput.PlacementService.CheckPlacement(
-            placementInput.ActiveSlot, hit);
+            placementInput.ActiveSlot, hit, placementInput.IsOutOfRange(hit));
+
+        if (hideOnUnplaceableSurface && check.Failure == PortalPlacementFailure.MissingSurface)
+        {
+            SetStatus(string.Empty);
+            SetVisible(false);
+            return;
+        }
+
+        SetStatus(check.Failure switch
+        {
+            PortalPlacementFailure.OutOfRange => "OUT OF RANGE - MOVE CLOSER",
+            PortalPlacementFailure.NoPlacementsRemaining => "NO PLACEMENTS LEFT - R TO RESTART",
+            _ => string.Empty
+        });
 
         if (previewTransform != null)
         {
@@ -36,7 +54,16 @@ public sealed class PortalPlacementPreview : MonoBehaviour
 
     private void OnDisable()
     {
+        SetStatus(string.Empty);
         SetVisible(false);
+    }
+
+    private void SetStatus(string message)
+    {
+        if (statusText != null && statusText.text != message)
+        {
+            statusText.text = message;
+        }
     }
 
     private void OnValidate()
