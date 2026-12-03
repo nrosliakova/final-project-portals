@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Door_Button
 {
-    [RequireComponent(typeof(Rigidbody), typeof(BoxCollider))]
+    [RequireComponent(typeof(Rigidbody), typeof(Collider))]
     public class PickupObject : MonoBehaviour
     {
         private Rigidbody rb;
