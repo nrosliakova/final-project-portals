@@ -23,7 +23,7 @@ namespace Door_Button
             leftClosed = left.transform.localPosition;
             rightClosed = right.transform.localPosition;
             
-            if (inputObjects != null)
+            if (inputObjects != null && inputObjects.Length > 0)
             {
                 foreach (MonoBehaviour obj in inputObjects)
                 {

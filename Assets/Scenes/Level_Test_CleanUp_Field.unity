@@ -12325,6 +12325,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 514603073}
+    - target: {fileID: 3979360925149409237, guid: 739bc560a0036b1448c6c3197590b66e, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4125775442807156886, guid: 739bc560a0036b1448c6c3197590b66e, type: 3}
       propertyPath: m_Mesh
       value: 
