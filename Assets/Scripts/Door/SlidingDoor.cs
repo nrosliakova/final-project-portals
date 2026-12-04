@@ -1,33 +1,57 @@
-﻿using UnityEngine;
+﻿using System.Collections.Generic;
+using UnityEngine;
 
 namespace Door_Button
 {
-    public class SlidingDoor : MonoBehaviour
+    public class SlidingDoor : MonoBehaviour, IActivatable
     {
         [SerializeField] private Rigidbody left;
         [SerializeField] private Rigidbody right;
-        [SerializeField] private DoorInput[] inputs;
+        [SerializeField] private MonoBehaviour[] inputObjects;
         [SerializeField] private float openDistance = 1.5f;
         [SerializeField] private float speed = 2f;
 
         private bool isOpen;
         private Vector3 leftClosed;
         private Vector3 rightClosed;
+        
+        private readonly Dictionary<IInput, bool> inputStates = new();
+        private bool hasInvalidInput;
 
         private void Awake()
         {
             leftClosed = left.transform.localPosition;
             rightClosed = right.transform.localPosition;
-            RefreshInputs();
+            
+            if (inputObjects != null && inputObjects.Length > 0)
+            {
+                foreach (MonoBehaviour obj in inputObjects)
+                {
+                    if (obj is IInput input)
+                        inputStates[input] = input.IsActive;
+                    else
+                        hasInvalidInput = true;
+                }
+            }
+
+            RefreshState();
         }
 
-        public void RefreshInputs()
+        public void OnInputChanged(IInput input, bool isActive)
         {
-            isOpen = inputs != null && inputs.Length > 0;
+            if (input == null || !inputStates.ContainsKey(input)) return;
+
+            inputStates[input] = isActive;
+            RefreshState();
+        }
+        
+        private void RefreshState()
+        {
+            isOpen = !hasInvalidInput && inputStates.Count > 0;
 
             if (isOpen)
-                foreach (DoorInput input in inputs)
-                    if (input == null || !input.IsActive)
+                foreach (bool active in inputStates.Values)
+                    if (!active)
                     {
                         isOpen = false;
                         break;
