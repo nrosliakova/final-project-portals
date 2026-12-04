@@ -20677,10 +20677,26 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 135348196}
+    - target: {fileID: 3169619483367123488, guid: 13de6173cb4c37e47b55d508a1e9f64a, type: 3}
+      propertyPath: m_VersionIndex
+      value: 521
+      objectReference: {fileID: 0}
     - target: {fileID: 4354270156401011312, guid: 13de6173cb4c37e47b55d508a1e9f64a, type: 3}
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 135348196}
+    - target: {fileID: 5161645777193278405, guid: 13de6173cb4c37e47b55d508a1e9f64a, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5161645777193278405, guid: 13de6173cb4c37e47b55d508a1e9f64a, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: f28739f28ecd45c498278ddcf7904c60, type: 2}
+    - target: {fileID: 5161645777193278405, guid: 13de6173cb4c37e47b55d508a1e9f64a, type: 3}
+      propertyPath: m_Positions.Array.data[1].z
+      value: 0.001
+      objectReference: {fileID: 0}
     - target: {fileID: 6382544600288331618, guid: 13de6173cb4c37e47b55d508a1e9f64a, type: 3}
       propertyPath: m_Name
       value: LaserSource
@@ -20701,6 +20717,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 89821629}
+    - target: {fileID: 8742791373818486662, guid: 13de6173cb4c37e47b55d508a1e9f64a, type: 3}
+      propertyPath: m_VersionIndex
+      value: 2092
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
