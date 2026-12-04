@@ -3,6 +3,9 @@ using UnityEngine.InputSystem;
 
 public class PlayerReset : MonoBehaviour
 {
+    [SerializeField] private MVP.GameMode roomRestart;
+    [SerializeField] private float roomRestartHeight = -6f;
+
     private Vector3 startPosition;
     private Quaternion startRotation;
     private CharacterController characterController;
@@ -17,7 +20,12 @@ public class PlayerReset : MonoBehaviour
 
     private void Update()
     {
-        if (Keyboard.current != null && Keyboard.current.rKey.wasPressedThisFrame)
+        bool restartPressed = Keyboard.current != null && Keyboard.current.rKey.wasPressedThisFrame;
+        if (roomRestart != null && (restartPressed || transform.position.y < roomRestartHeight))
+        {
+            roomRestart.ReloadGame();
+        }
+        else if (restartPressed)
         {
             ResetPlayer();
         }
