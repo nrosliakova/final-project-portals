@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -19,7 +20,9 @@ public enum PortalPlacementFailure
     PortalAreaBlocked,
     ExitAreaBlocked,
     InputBlocked,
-    RestrictedArea
+    RestrictedArea,
+    OutOfRange,
+    NoPlacementsRemaining
 }
 
 public readonly struct PortalPlacementCheck
@@ -62,6 +65,10 @@ public sealed class PortalPlacementService : MonoBehaviour
     [SerializeField] private float exitHeight = 2f;
     [SerializeField] private float exitMargin = 0.05f;
 
+    [Header("Room placement limit")]
+    [SerializeField] private bool usePlacementLimit;
+    [SerializeField, Min(0)] private int maxPlacements = 2;
+
     private readonly Dictionary<PortalPlacementSurface, PortalEndpoint> occupiedSurfaces =
         new Dictionary<PortalPlacementSurface, PortalEndpoint>();
     private readonly Dictionary<PortalEndpoint, PortalPlacementSurface> portalSurfaces =
@@ -76,9 +83,14 @@ public sealed class PortalPlacementService : MonoBehaviour
     private bool initialized;
 
     public PortalPair ControlledPair => controlledPair;
+    public int MaxPlacements => maxPlacements;
+    public int RemainingPlacements { get; private set; }
+    public event Action PlacementsChanged;
+    public event Action PortalRemoved;
 
     private void Awake()
     {
+        RemainingPlacements = maxPlacements;
         Initialize();
     }
 
@@ -111,13 +123,13 @@ public sealed class PortalPlacementService : MonoBehaviour
         return CheckPlacement(slot, pose, surface, default);
     }
 
-    public PortalPlacementCheck CheckPlacement(PortalSlot slot, RaycastHit hit)
+    public PortalPlacementCheck CheckPlacement(PortalSlot slot, RaycastHit hit, bool outOfRange = false)
     {
-        return CheckPlacement(slot, hit, out _);
+        return CheckPlacement(slot, hit, outOfRange, out _);
     }
 
     private PortalPlacementCheck CheckPlacement(
-        PortalSlot slot, RaycastHit hit, out PortalPlacementSurface surface)
+        PortalSlot slot, RaycastHit hit, bool outOfRange, out PortalPlacementSurface surface)
     {
         Collider collider = hit.collider;
         surface = collider != null ? collider.GetComponentInParent<PortalPlacementSurface>() : null;
@@ -126,20 +138,17 @@ public sealed class PortalPlacementService : MonoBehaviour
             return PortalPlacementCheck.Invalid(default, PortalPlacementFailure.MissingSurface);
         }
 
-        if (surface != null)
-        {
-            return CheckPlacement(slot, surface);
-        }
-
         Vector3 up = Mathf.Abs(Vector3.Dot(hit.normal, Vector3.up)) > 0.99f
             ? Vector3.forward
             : Vector3.up;
-        Pose pose = new Pose(hit.point + hit.normal * 0.03f, Quaternion.LookRotation(hit.normal, up));
-        return CheckPlacement(slot, pose, null, hit);
+        Pose pose = surface != null
+            ? surface.GetPlacementPose()
+            : new Pose(hit.point + hit.normal * 0.03f, Quaternion.LookRotation(hit.normal, up));
+        return CheckPlacement(slot, pose, surface, hit, outOfRange);
     }
 
     private PortalPlacementCheck CheckPlacement(
-        PortalSlot slot, Pose pose, PortalPlacementSurface surface, RaycastHit hit)
+        PortalSlot slot, Pose pose, PortalPlacementSurface surface, RaycastHit hit, bool outOfRange = false)
     {
         Initialize();
 
@@ -158,6 +167,16 @@ public sealed class PortalPlacementService : MonoBehaviour
         if (surface == null && !TryGetWall(hit, out wall))
         {
             return PortalPlacementCheck.Invalid(pose, PortalPlacementFailure.MissingSurface);
+        }
+
+        if (outOfRange)
+        {
+            return PortalPlacementCheck.Invalid(pose, PortalPlacementFailure.OutOfRange);
+        }
+
+        if (usePlacementLimit && RemainingPlacements == 0)
+        {
+            return PortalPlacementCheck.Invalid(pose, PortalPlacementFailure.NoPlacementsRemaining);
         }
 
         if (surface != null && occupiedSurfaces.TryGetValue(surface, out PortalEndpoint occupant) &&
@@ -204,9 +223,9 @@ public sealed class PortalPlacementService : MonoBehaviour
         return ApplyPlacement(slot, surface, CheckPlacement(slot, surface));
     }
 
-    public PortalPlacementCheck TryPlace(PortalSlot slot, RaycastHit hit)
+    public PortalPlacementCheck TryPlace(PortalSlot slot, RaycastHit hit, bool outOfRange = false)
     {
-        PortalPlacementCheck check = CheckPlacement(slot, hit, out PortalPlacementSurface surface);
+        PortalPlacementCheck check = CheckPlacement(slot, hit, outOfRange, out PortalPlacementSurface surface);
         return ApplyPlacement(slot, surface, check);
     }
 
@@ -237,6 +256,12 @@ public sealed class PortalPlacementService : MonoBehaviour
         }
         portal.gameObject.SetActive(true);
         Physics.SyncTransforms();
+        if (usePlacementLimit)
+        {
+            RemainingPlacements--;
+            PlacementsChanged?.Invoke();
+        }
+
         return check;
     }
 
@@ -260,6 +285,27 @@ public sealed class PortalPlacementService : MonoBehaviour
         RegisterInitialSurface(blue, initialBlueSurface);
         RegisterInitialSurface(orange, initialOrangeSurface);
         Physics.SyncTransforms();
+    }
+
+    public bool TryRemove(PortalEndpoint portal)
+    {
+        Initialize();
+        if (controlledPair == null || portal == null || !portal.isActiveAndEnabled ||
+            (portal != controlledPair.BluePortal && portal != controlledPair.OrangePortal))
+        {
+            return false;
+        }
+
+        if (portalSurfaces.TryGetValue(portal, out PortalPlacementSurface surface) && surface != null)
+        {
+            occupiedSurfaces.Remove(surface);
+        }
+
+        portalSurfaces.Remove(portal);
+        portal.gameObject.SetActive(false);
+        Physics.SyncTransforms();
+        PortalRemoved?.Invoke();
+        return true;
     }
 
     public PortalEndpoint GetPortal(PortalSlot slot)
