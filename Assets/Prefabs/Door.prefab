@@ -50,7 +50,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Door_Button.SlidingDoor
   left: {fileID: 2890432392910998933}
   right: {fileID: 437856990949880208}
-  inputs:
+  inputObjects:
   - {fileID: 6218410035678309118}
   openDistance: 1.5
   speed: 2
@@ -95,10 +95,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 3266730946502863044}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3a68e9ab887348cd80b91f9c86c4702e, type: 3}
+  m_Script: {fileID: 11500000, guid: 8e0425ffa0434172b3831d72d48fdcda, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door_Button.DoorInput
-  door: {fileID: 2996931050702857716}
+  target: {fileID: 2996931050702857716}
   indicator: {fileID: 0}
   activeColor: {r: 0.6784314, g: 0.42352945, b: 0.12941177, a: 1}
   inactiveColor: {r: 0.15686275, g: 0.20784315, b: 0.69411767, a: 1}

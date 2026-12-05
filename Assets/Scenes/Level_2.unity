@@ -2774,19 +2774,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 314152010}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 2071192413}
-        m_TargetAssemblyTypeName: MVP.GameView, Assembly-CSharp
-        m_MethodName: OnRestartClicked
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
 --- !u!1 &338843539
 GameObject:
   m_ObjectHideFlags: 0
@@ -14294,6 +14282,7 @@ MonoBehaviour:
   playerLayer:
     serializedVersion: 2
     m_Bits: 64
+  restartFromFirstScene: 1
 --- !u!4 &1289322360
 Transform:
   m_ObjectHideFlags: 0

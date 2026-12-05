@@ -13,12 +13,23 @@ public sealed class PortalPlacementPreview : MonoBehaviour
     [SerializeField] private TMP_Text statusText;
     [SerializeField] private bool hideOnUnplaceableSurface;
 
+    private PortalPlacementFailure lastAttemptFailure;
+    private float attemptStatusUntil;
+
+    private void OnEnable()
+    {
+        if (placementInput != null)
+        {
+            placementInput.PlacementAttempted += ShowAttemptStatus;
+        }
+    }
+
     private void LateUpdate()
     {
         if (placementInput == null || !placementInput.CanPlacePortals ||
             placementInput.PlacementService == null || !placementInput.TryGetAimHit(out RaycastHit hit))
         {
-            SetStatus(string.Empty);
+            UpdateStatus();
             SetVisible(false);
             return;
         }
@@ -28,17 +39,12 @@ public sealed class PortalPlacementPreview : MonoBehaviour
 
         if (hideOnUnplaceableSurface && check.Failure == PortalPlacementFailure.MissingSurface)
         {
-            SetStatus(string.Empty);
+            UpdateStatus();
             SetVisible(false);
             return;
         }
 
-        SetStatus(check.Failure switch
-        {
-            PortalPlacementFailure.OutOfRange => "OUT OF RANGE - MOVE CLOSER",
-            PortalPlacementFailure.NoPlacementsRemaining => "NO PLACEMENTS LEFT - R TO RESTART",
-            _ => string.Empty
-        });
+        UpdateStatus(check.Failure);
 
         if (previewTransform != null)
         {
@@ -54,9 +60,36 @@ public sealed class PortalPlacementPreview : MonoBehaviour
 
     private void OnDisable()
     {
+        if (placementInput != null)
+        {
+            placementInput.PlacementAttempted -= ShowAttemptStatus;
+        }
+
+        attemptStatusUntil = 0f;
         SetStatus(string.Empty);
         SetVisible(false);
     }
+
+    private void ShowAttemptStatus(PortalPlacementFailure failure)
+    {
+        lastAttemptFailure = failure;
+        attemptStatusUntil = Time.unscaledTime + 1.5f;
+    }
+
+    private void UpdateStatus(PortalPlacementFailure previewFailure = PortalPlacementFailure.None)
+    {
+        string attemptMessage = Time.unscaledTime < attemptStatusUntil
+            ? GetStatusMessage(lastAttemptFailure)
+            : string.Empty;
+        SetStatus(string.IsNullOrEmpty(attemptMessage) ? GetStatusMessage(previewFailure) : attemptMessage);
+    }
+
+    private static string GetStatusMessage(PortalPlacementFailure failure) => failure switch
+    {
+        PortalPlacementFailure.OutOfRange => "OUT OF RANGE - MOVE CLOSER",
+        PortalPlacementFailure.NoPlacementsRemaining => "NO PLACEMENTS LEFT - R TO RESTART",
+        _ => string.Empty
+    };
 
     private void SetStatus(string message)
     {

@@ -21,6 +21,7 @@ public sealed class PortalPlacementInput : MonoBehaviour
     private float AimRayLength => Mathf.Max(aimDistance, maxDistance);
     public PortalPlacementService PlacementService => placementService;
     public PortalSlot ActiveSlot { get; private set; } = PortalSlot.Blue;
+    public event Action<PortalPlacementFailure> PlacementAttempted;
     public bool CanPlacePortals => isActiveAndEnabled &&
         (playerPickup == null || !playerPickup.IsHoldingObject);
 
@@ -71,6 +72,7 @@ public sealed class PortalPlacementInput : MonoBehaviour
     private void TryPlaceWithFeedback(PortalSlot slot)
     {
         PortalPlacementCheck result = TryPlace(slot);
+        PlacementAttempted?.Invoke(result.Failure);
         AudioClip clip = result.IsValid ? placementSuccessClip : placementFailureClip;
         SoundFXManager soundManager = SoundFXManager.instance;
 

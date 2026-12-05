@@ -23,7 +23,7 @@ namespace Door_Button
         private readonly HashSet<Rigidbody> detectedBodies = new();
         private readonly HashSet<Collider> supportedColliders = new();
 
-        private void Awake()
+        protected override void Awake()
         {
             base.Awake();
             initialPosition = body.position;

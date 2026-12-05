@@ -3,10 +3,9 @@ using UnityEngine;
 namespace Door_Button
 {
     [DisallowMultipleComponent]
-    public sealed class PortalRemovalDoor : MonoBehaviour
+    public sealed class PortalRemovalDoor : BaseInput
     {
         [SerializeField] private PortalPlacementService portalService;
-        [SerializeField] private DoorInput doorInput;
 
         private void OnEnable()
         {
@@ -20,7 +19,7 @@ namespace Door_Button
 
         private void Open()
         {
-            doorInput.SetActive(true);
+            SetActive(true);
         }
     }
 }

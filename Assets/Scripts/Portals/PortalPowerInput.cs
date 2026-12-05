@@ -21,7 +21,9 @@ public sealed class PortalPowerInput : MonoBehaviour, IActivatable
         SetActive(false);
     }
 
-    public void SetActive(bool active)
+    public void OnInputChanged(IInput input, bool active) => SetActive(active);
+
+    private void SetActive(bool active)
     {
         pair.enabled = active;
         if (poweredMaterials == null)

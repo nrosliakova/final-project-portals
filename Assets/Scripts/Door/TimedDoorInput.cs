@@ -4,9 +4,8 @@ using UnityEngine;
 namespace Door_Button
 {
     [DisallowMultipleComponent]
-    public sealed class TimedDoorInput : MonoBehaviour, IActivatable
+    public sealed class TimedDoorInput : BaseInput, IActivatable
     {
-        [SerializeField] private DoorInput doorInput;
         [SerializeField] private TMP_Text countdown;
         [SerializeField, Min(0.1f)] private float duration = 5f;
 
@@ -14,17 +13,18 @@ namespace Door_Button
         private int displayedSeconds = -1;
         private bool pressed;
 
-        private void Awake()
+        protected override void Awake()
         {
+            base.Awake();
             UpdateCountdown();
         }
 
-        public void SetActive(bool active)
+        public void OnInputChanged(IInput input, bool active)
         {
             if (active && !pressed)
             {
                 remaining = duration;
-                doorInput.SetActive(true);
+                SetActive(true);
                 UpdateCountdown();
             }
 
@@ -41,7 +41,7 @@ namespace Door_Button
             remaining = Mathf.Max(0f, remaining - Time.deltaTime);
             if (remaining == 0f)
             {
-                doorInput.SetActive(false);
+                SetActive(false);
             }
 
             UpdateCountdown();
