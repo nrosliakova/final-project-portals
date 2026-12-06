@@ -6902,10 +6902,6 @@ PrefabInstance:
       propertyPath: m_VersionIndex
       value: 6123
       objectReference: {fileID: 0}
-    - target: {fileID: 6218410035678309118, guid: a99e24c0e7c0f5c458e9b737e7b33787, type: 3}
-      propertyPath: indicator
-      value: 
-      objectReference: {fileID: 2100318114}
     - target: {fileID: 7744045183365293116, guid: a99e24c0e7c0f5c458e9b737e7b33787, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -6919,8 +6915,7 @@ PrefabInstance:
       value: 6123
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects:
-    - {fileID: 3266730946502863044, guid: a99e24c0e7c0f5c458e9b737e7b33787, type: 3}
+    m_RemovedGameObjects: []
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 94114427869127566, guid: a99e24c0e7c0f5c458e9b737e7b33787, type: 3}
       insertIndex: -1
@@ -11697,10 +11692,6 @@ PrefabInstance:
       propertyPath: m_VersionIndex
       value: 6123
       objectReference: {fileID: 0}
-    - target: {fileID: 6218410035678309118, guid: a99e24c0e7c0f5c458e9b737e7b33787, type: 3}
-      propertyPath: indicator
-      value: 
-      objectReference: {fileID: 806919271}
     - target: {fileID: 7243984648947082760, guid: a99e24c0e7c0f5c458e9b737e7b33787, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.87388
@@ -11726,8 +11717,7 @@ PrefabInstance:
       value: 6123
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects:
-    - {fileID: 3266730946502863044, guid: a99e24c0e7c0f5c458e9b737e7b33787, type: 3}
+    m_RemovedGameObjects: []
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 94114427869127566, guid: a99e24c0e7c0f5c458e9b737e7b33787, type: 3}
       insertIndex: -1

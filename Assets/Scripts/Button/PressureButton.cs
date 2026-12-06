@@ -13,7 +13,6 @@ namespace Door_Button
         [SerializeField] private Vector3 boxSize = new(1, 0.3f, 1);
         [SerializeField] private LayerMask detectionLayers = ~0;
         [SerializeField] private Shape shape;
-        [SerializeField] private bool requireSupportContact;
 
         [Header("Movement")]
         [SerializeField] private float pressDepth = 0.1f;
@@ -21,9 +20,8 @@ namespace Door_Button
 
         private Vector3 initialPosition;
         private readonly HashSet<Rigidbody> detectedBodies = new();
-        private readonly HashSet<Collider> supportedColliders = new();
 
-        protected override void Awake()
+        private void Awake()
         {
             base.Awake();
             initialPosition = body.position;
@@ -44,17 +42,15 @@ namespace Door_Button
             
             foreach (Collider hit in hits)
             {
-                if (hit.TryGetComponent<CharacterController>(out _))
+                if (hit.TryGetComponent<CharacterController>(out var controller))
                 {
-                    if (!requireSupportContact)
-                        weight += minWeight;
+                    weight += minWeight;
                     continue;
                 }
 
                 Rigidbody rb = hit.attachedRigidbody;
 
-                if (rb == null || rb == body ||
-                    (requireSupportContact && !IsSupported(hit, rb)) || !detectedBodies.Add(rb))
+                if (rb == null || rb == body || !detectedBodies.Add(rb))
                     continue;
                 
                 if (shape != Shape.None)
@@ -80,42 +76,6 @@ namespace Door_Button
             body.MovePosition(Vector3.MoveTowards(
                 body.position, destination,
                 speed * Time.fixedDeltaTime));
-        }
-
-        private bool IsSupported(Collider collider, Rigidbody weight)
-        {
-            if (!weight.useGravity || weight.isKinematic || !supportedColliders.Contains(collider))
-                return false;
-
-            Vector3 center = transform.InverseTransformPoint(weight.worldCenterOfMass) - boxOffset;
-            return Mathf.Abs(center.x) <= boxSize.x * 0.5f && Mathf.Abs(center.z) <= boxSize.z * 0.5f;
-        }
-
-        private void OnCollisionEnter(Collision collision) => UpdateSupport(collision);
-
-        private void OnCollisionStay(Collision collision) => UpdateSupport(collision);
-
-        private void OnCollisionExit(Collision collision) => supportedColliders.Remove(collision.collider);
-
-        private void UpdateSupport(Collision collision)
-        {
-            if (!requireSupportContact || collision.rigidbody == null)
-                return;
-
-            Vector3 up = transform.up;
-            Vector3 center = collision.rigidbody.worldCenterOfMass;
-            for (int i = 0; i < collision.contactCount; i++)
-            {
-                ContactPoint contact = collision.GetContact(i);
-                if (Mathf.Abs(Vector3.Dot(contact.normal, up)) >= 0.75f &&
-                    Vector3.Dot(center - contact.point, up) > 0f)
-                {
-                    supportedColliders.Add(collision.collider);
-                    return;
-                }
-            }
-
-            supportedColliders.Remove(collision.collider);
         }
 
         private void OnDrawGizmosSelected()
