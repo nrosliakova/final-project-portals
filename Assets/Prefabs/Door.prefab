@@ -33,7 +33,6 @@ Transform:
   - {fileID: 3524315545650488700}
   - {fileID: 6842904550539134277}
   - {fileID: 7243984648947082760}
-  - {fileID: 2456656206665171988}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2996931050702857716
@@ -50,58 +49,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Door_Button.SlidingDoor
   left: {fileID: 2890432392910998933}
   right: {fileID: 437856990949880208}
-  inputs:
-  - {fileID: 6218410035678309118}
+  inputObjects: []
   openDistance: 1.5
   speed: 2
---- !u!1 &3266730946502863044
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2456656206665171988}
-  - component: {fileID: 6218410035678309118}
-  m_Layer: 0
-  m_Name: DoorInput1
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &2456656206665171988
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3266730946502863044}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 94114427869127566}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &6218410035678309118
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3266730946502863044}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3a68e9ab887348cd80b91f9c86c4702e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Door_Button.DoorInput
-  door: {fileID: 2996931050702857716}
-  indicator: {fileID: 0}
-  activeColor: {r: 0.6784314, g: 0.42352945, b: 0.12941177, a: 1}
-  inactiveColor: {r: 0.15686275, g: 0.20784315, b: 0.69411767, a: 1}
 --- !u!1 &3815993705850150480
 GameObject:
   m_ObjectHideFlags: 0

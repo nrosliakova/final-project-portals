@@ -19,6 +19,8 @@ namespace MVP
         [SerializeField] private Transform completionZone;
         [SerializeField] private Vector3 halfExtents = Vector3.one;
         [SerializeField] private LayerMask playerLayer;
+        [SerializeField] private string nextScenePath;
+        [SerializeField] private bool restartFromFirstScene;
 
         private void FixedUpdate()
         {
@@ -48,9 +50,28 @@ namespace MVP
 
         public void ReloadGame()
         {
-            SceneManager.LoadScene(
-                SceneManager.GetActiveScene().buildIndex
-            );
+            int restartSceneIndex = restartFromFirstScene ? 0 : SceneManager.GetActiveScene().buildIndex;
+            SceneManager.LoadScene(restartSceneIndex);
+        }
+
+        public void LoadNextLevel()
+        {
+            if (CurrentState != State.Over || string.IsNullOrEmpty(nextScenePath))
+            {
+                return;
+            }
+
+            string sceneAssetPath = nextScenePath.EndsWith(".unity", StringComparison.OrdinalIgnoreCase)
+                ? nextScenePath
+                : nextScenePath + ".unity";
+            int nextSceneIndex = SceneUtility.GetBuildIndexByScenePath(sceneAssetPath);
+            if (nextSceneIndex < 0)
+            {
+                Debug.LogError($"Next level '{sceneAssetPath}' is missing from the active build scene list.", this);
+                return;
+            }
+
+            SceneManager.LoadScene(nextSceneIndex);
         }
     }
 }

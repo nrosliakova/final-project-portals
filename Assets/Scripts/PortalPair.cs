@@ -1,16 +1,27 @@
 using UnityEngine;
 
+public enum PortalDirection
+{
+    BothWays,
+    BlueToOrange,
+    OrangeToBlue
+}
+
 public class PortalPair : MonoBehaviour
 {
-    [SerializeField] private Portal bluePortal;
-    [SerializeField] private Portal orangePortal;
+    [SerializeField] private PortalEndpoint bluePortal;
+    [SerializeField] private PortalEndpoint orangePortal;
+    [SerializeField] private PortalDirection direction;
+
+    public PortalEndpoint BluePortal => bluePortal;
+    public PortalEndpoint OrangePortal => orangePortal;
 
     private void Awake()
     {
         SetPortals(bluePortal, orangePortal);
     }
 
-    public void SetPortals(Portal blue, Portal orange)
+    public void SetPortals(PortalEndpoint blue, PortalEndpoint orange)
     {
         if (bluePortal != null && bluePortal.Pair == this)
         {
@@ -36,14 +47,18 @@ public class PortalPair : MonoBehaviour
         }
     }
 
-    internal Portal GetDestination(Portal source)
+    internal PortalEndpoint GetDestination(PortalEndpoint source)
     {
-        if (!isActiveAndEnabled)
+        bool fromBlue = source != null && source == bluePortal;
+        bool fromOrange = source != null && source == orangePortal;
+        if (!isActiveAndEnabled || (!fromBlue && !fromOrange) ||
+            (fromBlue && direction == PortalDirection.OrangeToBlue) ||
+            (fromOrange && direction == PortalDirection.BlueToOrange))
         {
             return null;
         }
 
-        Portal destination = source == bluePortal ? orangePortal : bluePortal;
+        PortalEndpoint destination = fromBlue ? orangePortal : bluePortal;
         return destination != null && destination != source && destination.Pair == this &&
             destination.isActiveAndEnabled ? destination : null;
     }
