@@ -310,7 +310,7 @@ MonoBehaviour:
   boxSize: {x: 0.8, y: 0.1, z: 0.8}
   detectionLayers:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 183
   shape: 2
   pressDepth: 0.15
   speed: 1

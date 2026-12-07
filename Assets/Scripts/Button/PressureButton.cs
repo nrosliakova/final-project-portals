@@ -44,7 +44,10 @@ namespace Door_Button
             {
                 if (hit.TryGetComponent<CharacterController>(out var controller))
                 {
-                    weight += minWeight;
+                    if (shape == Shape.None)
+                    {
+                        weight += minWeight;
+                    }
                     continue;
                 }
 

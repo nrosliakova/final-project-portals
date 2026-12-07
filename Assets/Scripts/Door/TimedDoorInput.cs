@@ -8,6 +8,7 @@ namespace Door_Button
     {
         [SerializeField] private TMP_Text countdown;
         [SerializeField, Min(0.1f)] private float duration = 5f;
+        [SerializeField] private BaseInput input;
 
         private float remaining;
         private int displayedSeconds = -1;
@@ -16,6 +17,7 @@ namespace Door_Button
         protected override void Awake()
         {
             base.Awake();
+            input.OnInputChange += OnInputChanged;
             UpdateCountdown();
         }
 

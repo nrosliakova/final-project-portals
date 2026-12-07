@@ -18,8 +18,11 @@ public class CleanFieldController : MonoBehaviour, IActivatable
         {
             foreach (MonoBehaviour obj in inputObjects)
             {
-                if (obj is IInput input)
+                if (obj is BaseInput input)
+                {
                     inputStates[input] = input.IsActive;
+                    input.OnInputChange += OnInputChanged;
+                }
                 else
                     hasInvalidInput = true;
             }

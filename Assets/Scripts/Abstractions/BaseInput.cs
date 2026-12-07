@@ -1,22 +1,22 @@
-﻿using UnityEngine;
+﻿using System;
+using UnityEngine;
 
 namespace Door_Button
 {
     public abstract class BaseInput : MonoBehaviour, IInput
     {
-        [SerializeField] private MonoBehaviour target;
+        public Action<IInput, bool> OnInputChange;
+        
         [SerializeField] private Renderer indicator;
         [SerializeField] private Color activeColor = Color.green;
         [SerializeField] private Color inactiveColor = Color.red;
 
         public bool IsActive { get; private set; }
 
-        private IActivatable activatable;
         private MaterialPropertyBlock propertyBlock;
 
         protected virtual void Awake()
         {
-            activatable = target as IActivatable;
             UpdateIndicator();
         }
         
@@ -26,7 +26,7 @@ namespace Door_Button
 
             IsActive = active;
             UpdateIndicator();
-            activatable?.OnInputChanged(this, IsActive);
+            OnInputChange?.Invoke(this, IsActive);
         }
 
         protected virtual void UpdateIndicator()

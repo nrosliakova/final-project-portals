@@ -27,8 +27,11 @@ namespace Door_Button
             {
                 foreach (MonoBehaviour obj in inputObjects)
                 {
-                    if (obj is IInput input)
+                    if (obj is BaseInput input)
+                    {
                         inputStates[input] = input.IsActive;
+                        input.OnInputChange += OnInputChanged;
+                    }
                     else
                         hasInvalidInput = true;
                 }
