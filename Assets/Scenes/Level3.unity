@@ -27023,7 +27023,7 @@ MonoBehaviour:
   playerLayer:
     serializedVersion: 2
     m_Bits: 64
-  nextScenePath: 
+  nextScenePath: Assets/Scenes/Level_4.unity
   restartFromFirstScene: 0
 --- !u!4 &1848782331
 Transform:
